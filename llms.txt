@@ -1,5 +1,9 @@
 # Praveen Kumar K — UX/UI Architect
 > Senior UX/UI Architect focused on human-centered interfaces, agentic AI workflows, design systems, and self-hosted tooling.
+- LinkedIn: https://www.linkedin.com/in/praveenkumarkanneganti/
 - Portfolio: https://www.praveenuxui.com/portfolio
 - Design Spec: https://www.praveenuxui.com/DESIGN.md
 - GitHub: https://github.com/narinar123/praveenuxui.com
+- Projects & AI Consulting: info@praveenuxui.com
+- Job Opportunities: job@praveenuxui.com
+- Training & Workshops: training@praveenuxui.com
