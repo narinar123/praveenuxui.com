@@ -1,8 +1,20 @@
-# Praveen Kumar K — UX/UI Architect
-> Senior UX/UI Architect focused on human-centered interfaces, agentic AI workflows, design systems, and self-hosted tooling.
-- LinkedIn: https://www.linkedin.com/in/praveenkumarkanneganti/
+# Praveen Kumar K — Senior UX/UI Architect & AI Agentic Design Strategist
+> 18+ years across 14+ countries specializing in Human-Computer Interaction, Agentic AI Workflows, Generative UX, Design Systems, Local LLMs (Ollama), and Blockchain/Web3 Product Design.
+
+## Target Roles & Consulting
+- Senior / Principal / Lead UX/UI Architect
+- AI Product Designer & Agentic AI UX Strategist
+- Design Systems Architect & HCI Lead
+- Web3 / Blockchain UX Architect (dApps, DeFi, Wallets, Smart-Contract UX)
+- AI/UX Consulting, Audits & Team Training
+
+## Keywords & Focus Areas
+AI UX, Agentic AI, Generative AI Design, LLM Product Design, Conversational UI, Multimodal Interfaces, Human-in-the-Loop, Design Systems, DESIGN.md, Design Tokens, WCAG Accessibility, Enterprise SaaS, Fintech UX, Blockchain UX, Web3 Design, dApp UX, DeFi Interfaces, Wallet Onboarding, Self-Hosted AI, Ollama, Open-Source Design Tooling.
+
+## Links & Contact Routing
 - Portfolio: https://www.praveenuxui.com/portfolio
 - Design Spec: https://www.praveenuxui.com/DESIGN.md
+- LinkedIn: https://www.linkedin.com/in/praveenkumarkanneganti/
 - GitHub: https://github.com/narinar123/praveenuxui.com
 - Projects & AI Consulting: info@praveenuxui.com
 - Job Opportunities: job@praveenuxui.com

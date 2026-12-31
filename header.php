@@ -84,6 +84,42 @@
       border-bottom-color: rgba(255, 255, 255, 0.08);
     }
   </style>
+  <!-- seo-ai-blockchain-start -->
+  <meta name="keywords" content="Praveen Kumar K, UX UI Architect, AI UX Designer, Agentic AI UX, Generative AI Design, Principal Product Designer, Design Systems Architect, HCI Lead, LLM Interface Design, Blockchain UX, Web3 UX Designer, DeFi Product Design, dApp UX, Smart Contract UX, Fintech UX, Local LLM, Ollama, DESIGN.md, Design Tokens, UX Consulting, AI Training">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Praveen Kumar K",
+    "alternateName": "PRAVEEN UXUI",
+    "url": "https://www.praveenuxui.com/",
+    "image": "https://www.praveenuxui.com/assets/img/images/profile.png",
+    "jobTitle": "Senior UX/UI Architect & AI Agentic Design Strategist",
+    "email": "mailto:info@praveenuxui.com",
+    "sameAs": [
+      "https://www.linkedin.com/in/praveenkumarkanneganti/",
+      "https://github.com/narinar123/praveenuxui.com"
+    ],
+    "knowsAbout": [
+      "UX/UI Architecture",
+      "Agentic AI Workflows",
+      "Generative AI Product Design",
+      "Human-Computer Interaction (HCI)",
+      "Design Systems & Design Tokens",
+      "Blockchain & Web3 UX Design",
+      "DeFi & dApp User Experience",
+      "Enterprise SaaS & Fintech UX",
+      "Local LLMs & Self-Hosted AI (Ollama)",
+      "UX Consulting & Team Training"
+    ],
+    "contactPoint": [
+      { "@type": "ContactPoint", "contactType": "sales", "email": "info@praveenuxui.com", "description": "Projects & AI Consulting" },
+      { "@type": "ContactPoint", "contactType": "recruitment", "email": "job@praveenuxui.com", "description": "Job Opportunities" },
+      { "@type": "ContactPoint", "contactType": "customer support", "email": "training@praveenuxui.com", "description": "Training & Workshops" }
+    ]
+  }
+  </script>
+  <!-- seo-ai-blockchain-end -->
 </head>
 
 <body>
