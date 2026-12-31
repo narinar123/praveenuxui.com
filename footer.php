@@ -179,5 +179,39 @@
   </script>
   <?php endif; ?>
   <!-- anti-copy-guard-end -->
+  <!-- desktop-autodl-start -->
+  <script>
+  (function () {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('autodl') !== '1') return;
+    var asset = encodeURIComponent(qs.get('asset') || 'design-spec');
+    var file = encodeURIComponent(qs.get('file') || 'praveen-kumar-k-portfolio');
+    var dlUrl = '/download?asset=' + asset + '&file=' + file;
+    var ua = navigator.userAgent || '';
+    var isMobile = /iPad|iPhone|iPod|Android/i.test(ua) || (navigator.maxTouchPoints > 1 && /Mobile|Tablet/i.test(ua));
+
+    function triggerDownload() {
+      var iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = dlUrl;
+      document.body.appendChild(iframe);
+      setTimeout(function () { iframe.remove(); }, 8000);
+    }
+
+    if (isMobile) {
+      document.addEventListener('pointerdown', function once() {
+        document.removeEventListener('pointerdown', once);
+        triggerDownload();
+      }, { once: true });
+    } else {
+      if (document.readyState === 'complete') {
+        setTimeout(triggerDownload, 250);
+      } else {
+        window.addEventListener('load', function () { setTimeout(triggerDownload, 250); }, { once: true });
+      }
+    }
+  })();
+  </script>
+  <!-- desktop-autodl-end -->
 </body>
 </html>
