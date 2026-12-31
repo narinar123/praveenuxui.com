@@ -1,4 +1,14 @@
 <?php
+// DESIGN_SYSTEM_WIRED
+$GLOBALS['__ds_prompt_suffix'] = (static function (): string {
+    $root = dirname(__DIR__);
+    $spec = is_file($root . '/DESIGN.md') ? substr((string)file_get_contents($root . '/DESIGN.md'), 0, 4000) : '';
+    $skills = glob($root . '/design-system/skills/*.md') ?: [];
+    $names = array_slice(array_map('basename', $skills), 0, 12);
+    $out = $spec !== '' ? "\n\n## Active Design System (DESIGN.md)\n" . $spec : '';
+    if ($names) $out .= "\nWired skills: " . implode(', ', $names);
+    return $out;
+})();
 header('Content-Type: application/json');
 require_once __DIR__ . '/../auth.php';
 require_once __DIR__ . '/../db.php';
