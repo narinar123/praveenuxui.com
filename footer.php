@@ -80,29 +80,32 @@
   <script src="assets/js/animations.js"></script>
   <!-- anti-copy-guard-start -->
   <?php
-  // OPTION: set to false anytime to disable protection globally
-  $__strictProtect = true;
+  // OPTIONS: 'strict' (default), 'soft', or 'off'
+  $__modeFile = __DIR__ . '/data/protect.mode';
+  $__protectMode = is_file($__modeFile) ? trim((string)file_get_contents($__modeFile)) : 'strict';
+  if (!in_array($__protectMode, ['strict', 'soft', 'off'], true)) $__protectMode = 'strict';
   $__reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-  $__isAdminArea = (bool)preg_match('#^/(admin|workspace|cloud|login)(\/|$)#', $__reqPath);
-  if ($__strictProtect && !$__isAdminArea):
+  $__isAdminArea = (bool)preg_match('#^/(admin|workspace|cloud|login|download)(\/|$)#', $__reqPath);
+  if ($__protectMode !== 'off' && !$__isAdminArea):
   ?>
   <style id="strict-protect-css">
-    body {
+    html, body {
       -webkit-user-select: none !important;
       -moz-user-select: none !important;
       -ms-user-select: none !important;
       user-select: none !important;
       -webkit-touch-callout: none !important;
+      -webkit-tap-highlight-color: transparent;
     }
     input, textarea, [contenteditable="true"], .CodeMirror, .monaco-editor {
       -webkit-user-select: text !important;
       -moz-user-select: text !important;
       user-select: text !important;
     }
-    img {
-      pointer-events: none !important;
+    img, svg {
       -webkit-user-drag: none !important;
       user-drag: none !important;
+      <?php if ($__protectMode === 'strict'): ?>pointer-events: none !important;<?php endif; ?>
     }
     @media print {
       body { display: none !important; }
@@ -110,26 +113,68 @@
   </style>
   <script>
   (function () {
+    var mode = <?php echo json_encode($__protectMode); ?>;
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/i.test(ua);
+    var isAndroid = /Android/i.test(ua);
+    var isMobile = isIOS || isAndroid || (navigator.maxTouchPoints > 1 && /Mobile|Tablet/i.test(ua));
+
     function inField(el) {
       return !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"], .CodeMirror, .monaco-editor'));
     }
+
     ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach(function (ev) {
       document.addEventListener(ev, function (e) {
         if (!inField(e.target)) e.preventDefault();
       }, { capture: true });
     });
-    document.addEventListener('keydown', function (e) {
-      if (inField(e.target)) return;
-      var k = (e.key || '').toLowerCase();
-      var ctrl = e.ctrlKey || e.metaKey;
-      if (
-        k === 'f12' ||
-        (ctrl && (k === 'c' || k === 'x' || k === 'u' || k === 's' || k === 'p' || k === 'a')) ||
-        (ctrl && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))
-      ) {
-        e.preventDefault();
+
+    if (isMobile) {
+      var touchTimer = null;
+      document.addEventListener('touchstart', function (e) {
+        if (inField(e.target)) return;
+        if (e.touches.length > 1) e.preventDefault();
+        touchTimer = setTimeout(function () {}, 350);
+      }, { passive: false, capture: true });
+      document.addEventListener('touchend', function () { clearTimeout(touchTimer); }, { capture: true });
+    }
+
+    if (mode === 'strict') {
+      document.addEventListener('keydown', function (e) {
+        if (inField(e.target)) return;
+        var k = (e.key || '').toLowerCase();
+        var ctrl = e.ctrlKey || e.metaKey;
+        var blocked =
+          k === 'f12' ||
+          (ctrl && (k === 'c' || k === 'x' || k === 'a' || k === 'u' || k === 's' || k === 'p')) ||
+          (ctrl && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k'));
+        if (blocked) e.preventDefault();
+      }, { capture: true });
+    }
+
+    // Optional auto-download from URL: ?autodl=1&asset=design-spec
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('autodl') === '1') {
+      var asset = encodeURIComponent(qs.get('asset') || 'design-spec');
+      var dlUrl = '/download?asset=' + asset;
+      var runDownload = function () {
+        var a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = '';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { a.remove(); }, 1500);
+      };
+      if (isMobile) {
+        document.addEventListener('pointerdown', function once() {
+          document.removeEventListener('pointerdown', once);
+          runDownload();
+        }, { once: true });
+      } else {
+        window.addEventListener('load', function () { setTimeout(runDownload, 400); }, { once: true });
       }
-    }, { capture: true });
+    }
   })();
   </script>
   <?php endif; ?>
