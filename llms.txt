@@ -1,0 +1,5 @@
+# Praveen Kumar K — UX/UI Architect
+> Senior UX/UI Architect focused on human-centered interfaces, agentic AI workflows, design systems, and self-hosted tooling.
+- Portfolio: https://www.praveenuxui.com/portfolio
+- Design Spec: https://www.praveenuxui.com/DESIGN.md
+- GitHub: https://github.com/narinar123/praveenuxui.com

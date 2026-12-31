@@ -1,7 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /workspace
+Disallow: /cloud
+Disallow: /login
+Disallow: /api/
 
-Disallow: /assets/mail.php
-Disallow: /scratch/
-
-Sitemap: https://www.pranuuxui.com/sitemap.xml
+Sitemap: https://www.praveenuxui.com/sitemap.xml
