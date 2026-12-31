@@ -11,7 +11,16 @@
           <p>© Praveen Kumar K &nbsp;2026 &nbsp;·&nbsp; UX/UI Architect &amp; AI Agentic Design Strategist</p>
         </div>
       </div>
-    </footer>
+    <div class="site-contact-links">
+  <a href="https://www.linkedin.com/in/praveenkumarkanneganti/" target="_blank" rel="noopener">LinkedIn</a>
+  <span>·</span>
+  <a href="mailto:info@praveenuxui.com">info@praveenuxui.com</a> (Projects &amp; AI Consulting)
+  <span>·</span>
+  <a href="mailto:job@praveenuxui.com">job@praveenuxui.com</a> (Jobs)
+  <span>·</span>
+  <a href="mailto:training@praveenuxui.com">training@praveenuxui.com</a> (Training)
+</div>
+</footer>
     <!-- footer part end -->
   </div>
 
