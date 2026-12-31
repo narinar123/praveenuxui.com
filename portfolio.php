@@ -1,545 +1,325 @@
-<?php include 'header.php'; ?>
+<?php require_once __DIR__ . '/auth.php'; include 'header.php'; ?>
+<script src="/assets/js/app-data.js?v=3"></script>
+<style>
+  .pg-wrap {
+    --pg-bg: #FFFFFF;
+    --pg-surface: #F4F4F5;
+    --pg-cover: #111113;
+    --pg-cover-ink: #F4F4F5;
+    --pg-cover-muted: #A1A1AA;
+    --pg-border: #E4E4E7;
+    --pg-border-hover: #FF5722;
+    --pg-ink: #09090B;
+    --pg-muted: #52525B;
+    --pg-accent: #C2410C;
+    --pg-accent-ui: #FF5722;
+    --pg-pill-bg: #F4F4F5;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 112px 24px 80px;
+    color: var(--pg-ink);
+  }
+  html.dark .pg-wrap,
+  body.dark .pg-wrap,
+  html[data-theme="dark"] .pg-wrap,
+  body[data-theme="dark"] .pg-wrap,
+  html[data-bs-theme="dark"] .pg-wrap,
+  body[data-bs-theme="dark"] .pg-wrap,
+  body.dark-theme .pg-wrap,
+  .dark-theme .pg-wrap,
+  .dark-mode .pg-wrap {
+    --pg-bg: #09090B;
+    --pg-surface: #111113;
+    --pg-cover: #111113;
+    --pg-cover-ink: #F4F4F5;
+    --pg-cover-muted: #A1A1AA;
+    --pg-border: #27272A;
+    --pg-ink: #F4F4F5;
+    --pg-muted: #A1A1AA;
+    --pg-accent: #FF5722;
+    --pg-pill-bg: #18181B;
+  }
 
-    <!-- main area part start -->
-    <main>
+  .pg-head { margin-bottom: 28px; }
+  .pg-h1 { font-size: clamp(28px, 3vw, 38px); font-weight: 600; letter-spacing: -.03em; margin: 0 0 8px; color: var(--pg-ink); line-height: 1.15; }
+  .pg-lead { font-size: 15px; color: var(--pg-muted); margin: 0; max-width: 620px; line-height: 1.5; }
 
-      <section class="content-box-area mt-4">
-        <div class="container">
-          <div class="row g-4">
-            <div class="col-xl-4">
-              <div class="card profile-card">
-                <div class="card-body">
-                  <div class="image text-center">
-                    <img loading="lazy" src="assets/img/images/profile.png" alt="profile">
-                  </div>
-                  <div class="text">
-                  <h3 class="card-title">Praveen Kumar K 👋</h3>
-                    <p>Senior UX/UI Architect & <span class="ai-badge">✦ AI Agentic</span> Design Strategist with <strong>18+ years</strong> of experience across <strong>14+ countries</strong>. Expert in HCI, Behavioural UX, Generative AI & Enterprise Design Systems.</p>
-                    <div class="common-button-groups">
-                      <a class="btn btn-call" href="contact">
-                        <svg class="icon" width="25" height="24" viewBox="0 0 25 24" fill="none"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M5.5 4H9.5L11.5 9L9 10.5C10.071 12.6715 11.8285 14.429 14 15.5L15.5 13L20.5 15V19C20.5 19.5304 20.2893 20.0391 19.9142 20.4142C19.5391 20.7893 19.0304 21 18.5 21C14.5993 20.763 10.9202 19.1065 8.15683 16.3432C5.3935 13.5798 3.73705 9.90074 3.5 6C3.5 5.46957 3.71071 4.96086 4.08579 4.58579C4.46086 4.21071 4.96957 4 5.5 4Z"
-                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                          <path
-                            d="M15.5 7C16.0304 7 16.5391 7.21071 16.9142 7.58579C17.2893 7.96086 17.5 8.46957 17.5 9"
-                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M15.5 3C17.0913 3 18.6174 3.63214 19.7426 4.75736C20.8679 5.88258 21.5 7.4087 21.5 9"
-                            stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        Book A call
-                      </a>
-                      <a class="btn btn-call" href="assets/Praveen_Kumar_K_Resume.pdf" target="_blank">
-                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M12 15V3M12 15L8 11M12 15L16 11M2 17V20C2 20.5304 2.21071 21.0391 2.58579 21.4142C2.96086 21.7893 3.46957 22 4 22H20C20.5304 22 21.0391 21.7893 21.4142 21.4142C21.7893 21.0391 22 20.5304 22 20V17" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                        Download CV
-                      </a>
-                      <button class="btn btn-copy" data-clipboard-text="praveenkumar.kanneganti@gmail.com">
-                        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                          xmlns="http://www.w3.org/2000/svg">
-                          <path
-                            d="M8 10C8 9.46957 8.21071 8.96086 8.58579 8.58579C8.96086 8.21071 9.46957 8 10 8H18C18.5304 8 19.0391 8.21071 19.4142 8.58579C19.7893 8.96086 20 9.46957 20 10V18C20 18.5304 19.7893 19.0391 19.4142 19.4142C19.0391 19.7893 18.5304 20 18 20H10C9.46957 20 8.96086 19.7893 8.58579 19.4142C8.21071 19.0391 8 18.5304 8 18V10Z"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                          <path
-                            d="M16 8V6C16 5.46957 15.7893 4.96086 15.4142 4.58579C15.0391 4.21071 14.5304 4 14 4H6C5.46957 4 4.96086 4.21071 4.58579 4.58579C4.21071 4.96086 4 5.46957 4 6V14C4 14.5304 4.21071 15.0391 4.58579 15.4142C4.96086 15.7893 5.46957 16 6 16H8"
-                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                        Copy Email
-                      </button>
-                    </div>
-                    <div class="social-media-icon">
-                      <ul class="list-unstyled">
-                        <li><a href="https://www.facebook.com/pranu21m/" target="_blank"><i class="fab fa-facebook"></i></a></li>
-<li><a href="https://www.linkedin.com/in/praveenkumarkanneganti/" target="_blank"><i class="fab fa-linkedin"></i></a></li>
-<li><a href="https://www.behance.net/praveen-ui-ux"target="_blank"><i class="fab fa-behance"></i></a></li>
-<li><a href="#" onclick="event.preventDefault();alert('Job Offer? WhatsApp: +918884263999');window.open('https://wa.me/918884263999?text=Hi+Praveen+I+have+a+Job+Offer','_blank');" title="WhatsApp"><i class="fab fa-whatsapp" style="color:#25D366"></i></a></li>
-<li><a href="#" onclick="event.preventDefault();alert('Job Offer? Telegram: +918884263999');window.open('https://t.me/+918884263999','_blank');" title="Telegram"><i class="fab fa-telegram" style="color:#0088cc"></i></a></li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-xl-8">
-              <div class="card content-box-card">
-                <div class="card-body portUXUI-card">
-                  <div class="top-info">
-                    <div class="text">
-                      <h1 class="main-title">Check Out My Latest <span>Projects Works</span></h1>
-                      <p>	I am a UX/UI Architect with over 16 years of end-to-end digital experience and 8+ years in leadership and delivery management roles, consistently translating complex business requirements into meaningful, intuitive, and scalable user experiences. I’ve directly led global design and development teams, conducted high-stakes client workshops, and delivered mission-critical digital solutions across industries including banking, retail, healthcare, travel, and SaaS platforms.</p>
-                    </div>
-                  </div>
-                  
-                  <div class="portfolio-filter-nav mb-4">
-                    <ul class="list-unstyled d-flex flex-wrap gap-2">
-                      <li><button class="filter-btn active" data-filter="all">All</button></li>
-                      <li><button class="filter-btn" data-filter="ux-ui">UX/UI Design</button></li>
-                      <li><button class="filter-btn" data-filter="product">Product Design</button></li>
-                      <li><button class="filter-btn" data-filter="mobile">Mobile App</button></li>
-                      <li><button class="filter-btn" data-filter="research">Research</button></li>
-                    </ul>
-                  </div>
-                  <div class="portUXUI-area">
-                    <div class="row g-4 parent-container">
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/project-1.png" alt="project-1" class="img-fluid w-100">
-                            <a href="assets/img/projects/project-1.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.lowes.com" target="_blank" class="title">Lowes</a>
-                              <p class="subtitle">UI UX Design</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.lowes.com" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/project-3.png" alt="project-2" class="img-fluid w-100">
-                            <a href="assets/img/projects/project-details-3.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.entaingroup.com/"  target="_blank" class="title">Entain groups</a>
-                              <p class="subtitle">Product Design | Game App Design | Research | UX Aduit</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.entaingroup.com/" target="_blank" >Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/alphastreet.png" alt="project-3" class="img-fluid w-100">
-                            <a href="assets/img/projects/project11.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.alphastreet.com/home" target="_blank" class="title">Alphastreet</a>
-                              <p class="subtitle">UI UX Design | Development</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.alphastreet.com/home" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+  .pg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .pg-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pg-search {
+    background: var(--pg-surface);
+    border: 1px solid var(--pg-border);
+    color: var(--pg-ink);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    width: 240px;
+    outline: none;
+  }
+  .pg-search::placeholder { color: var(--pg-muted); }
+  .pg-search:focus { border-color: var(--pg-accent-ui); box-shadow: 0 0 0 2px rgba(255,87,34,.22); }
 
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/gtbank1.png" alt="project-4" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/gtbank.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.gtbank.com" target="_blank" class="title">Gtbank</a>
-                              <p class="subtitle">Mobile/Web UX/UI Tech-Supervisor, <small>Business Solution Group</small></p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.gtbank.com" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+  .pg-tab {
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background: transparent;
+    color: var(--pg-muted);
+    border: 1px solid transparent;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .pg-tab:hover, .pg-tab:focus-visible { color: var(--pg-ink); background: var(--pg-pill-bg); outline: none; }
+  .pg-tab.active { background: var(--pg-pill-bg); color: var(--pg-ink); border-color: var(--pg-border); }
 
+  .pg-manage { font-size: 13px; color: var(--pg-accent); text-decoration: none; font-weight: 600; }
+  .pg-manage:hover { text-decoration: underline; }
 
+  .pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px 24px; }
+  .pg-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 14px; }
 
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/gpay.png" alt="gap_redesign" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/gpay.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://ibank.gtbank.com/GAPSNew/Default.aspx" target="_blank" class="title">Gtbank-GPAY</a>
-                              <p class="subtitle">Mobile/Web UX/UI Tech-Supervisor, <small>Business Solution Group</small></p>
-                              
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://ibank.gtbank.com/GAPSNew/Default.aspx" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                              <a href="gpay" target="_blank">CaseStudy
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                              
+  .pg-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--pg-cover);
+    border: 1px solid var(--pg-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color .2s, transform .2s;
+  }
+  a.pg-card:hover .pg-thumb, a.pg-card:focus-visible .pg-thumb {
+    border-color: var(--pg-border-hover);
+    transform: translateY(-2px);
+  }
+  .pg-thumb img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .pg-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px;
+    background:
+      linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 32px 32px,
+      var(--pg-cover);
+  }
+  .pg-cover-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pg-cover-bar { width: 28px; height: 2px; background: var(--pg-accent-ui); display: inline-block; }
+  .pg-cover-idx { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--pg-cover-muted); font-variant-numeric: tabular-nums; }
+  .pg-cover-cat { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--pg-accent-ui); margin: 0 0 6px; }
+  .pg-cover-title { font-size: 19px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: var(--pg-cover-ink); margin: 0; }
 
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+  .pg-body { display: flex; flex-direction: column; gap: 5px; }
+  .pg-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--pg-muted);
+    letter-spacing: .01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pg-cat-tag {
+    color: var(--pg-accent);
+    font-weight: 600;
+  }
+  .pg-title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    color: var(--pg-ink);
+    margin: 0;
+  }
+  .pg-desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--pg-muted);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
+  .pg-more-wrap { display: flex; justify-content: center; margin-top: 36px; }
+  .pg-state { grid-column: 1 / -1; color: var(--pg-muted); padding: 36px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; }
+  .pg-btn {
+    background: var(--pg-pill-bg);
+    border: 1px solid var(--pg-border);
+    color: var(--pg-ink);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .pg-btn:hover, .pg-btn:focus-visible { border-color: var(--pg-accent-ui); outline: none; }
+</style>
 
+<main class="pg-wrap">
+  <header class="pg-head">
+    <h1 class="pg-h1">Selected Works</h1>
+    <p class="pg-lead">Case studies spanning Agentic AI workflows, UX architecture, and enterprise design systems.</p>
+  </header>
 
+  <div class="pg-bar">
+    <div class="pg-left">
+      <input id="pg-q" class="pg-search" type="search" placeholder="Search projects..." aria-label="Search projects">
+      <div id="pg-tabs" class="pg-left" role="tablist" aria-label="Filter projects"></div>
+    </div>
+    <?php if (is_logged_in()): ?>
+      <a class="pg-manage" href="/admin?tab=projects">+ Manage Projects →</a>
+    <?php endif; ?>
+  </div>
 
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/gtm1.png" alt="Gtbank Mobile" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/gtm1.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.gtbank.com" target="_blank" class="title">Gtbank Mobile App</a>
-                              <p class="subtitle">Mobile/Web UX/UI Tech-Supervisor, <small>Business Solution Group</small></p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.gtbank.com" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                              <a href="gmobile" target="_blank">CaseStudy
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+  <div id="pg-grid" class="pg-grid" aria-live="polite"></div>
+  <div id="pg-more" class="pg-more-wrap" hidden>
+    <button type="button" class="pg-btn" onclick="showAll()">Show all projects</button>
+  </div>
+</main>
 
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/kd/01.png" alt="Key Distributor" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/kd/01.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.gtbank.com" target="_blank" class="title">Gtbank - Key Distributor</a>
-                              <p class="subtitle">UI UX Design | Development</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="kd" target="_blank">CaseStudy
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+<script>
+const PAGE_SIZE = 12;
+const params = new URLSearchParams(location.search);
+let pgFilter = params.get('cat') || params.get('year') || '';
+let pgLimit = PAGE_SIZE;
+let allProjects = null;
+const pgQ = document.getElementById('pg-q');
+pgQ.value = params.get('q') || '';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const safeUrl = u => {
+  const s = String(u || '').trim();
+  if (!s || s === '#') return '';
+  return (/^https?:\/\//i.test(s) || (s.startsWith('/') && !s.startsWith('//'))) ? s : '';
+};
 
+function renderProjects() {
+  const grid = document.getElementById('pg-grid');
+  const more = document.getElementById('pg-more');
+  const all = allProjects || [];
+  const years = [...new Set(all.map(p => p.year).filter(Boolean))];
+  const useYear = years.length > 1;
+  const values = useYear
+    ? years.sort().reverse()
+    : [...new Set(all.map(p => p.category).filter(Boolean))].sort();
 
+  document.getElementById('pg-tabs').innerHTML =
+    `<button type="button" role="tab" aria-selected="${!pgFilter}" class="pg-tab ${!pgFilter?'active':''}" onclick="setFilter('', ${useYear})">All (${all.length})</button>` +
+    values.map(v => `<button type="button" role="tab" aria-selected="${pgFilter===v}" class="pg-tab ${pgFilter===v?'active':''}" onclick="setFilter('${esc(v)}', ${useYear})">${esc(v)}</button>`).join('');
 
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/gtresearch/02.png" alt="Gtbank-Gtresearch" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/gtresearch/02.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                            
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.gtbank.com" target="_blank" class="title">Gtbank- Gtresearch </a>
-                              <p class="subtitle">UI UX Design | UX Testing | Research | Data Analysis | UX Auit | UI Development</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="gtresearch" target="_blank">CaseStudy
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+  const q = pgQ.value.trim().toLowerCase();
+  const list = all.filter(p => {
+    const fVal = useYear ? p.year : p.category;
+    const matchFilter = !pgFilter || fVal === pgFilter;
+    const matchQ = !q || `${p.title} ${p.client} ${p.role} ${p.category} ${p.summary}`.toLowerCase().includes(q);
+    return matchFilter && matchQ;
+  });
 
+  if (!all.length) {
+    more.hidden = true;
+    grid.innerHTML = '<div class="pg-state">No projects published yet.</div>';
+    return;
+  }
+  if (!list.length) {
+    more.hidden = true;
+    grid.innerHTML = '<div class="pg-state">No matching projects. <button type="button" class="pg-btn" onclick="resetFilters()">Clear filters</button></div>';
+    return;
+  }
 
+  const visible = list.slice(0, pgLimit);
+  more.hidden = list.length <= visible.length;
 
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/scrum/01.png" alt="project-4" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/scrum/01.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.gtbank.com" target="_blank" class="title">Gtbank Technology Division
-                              </a>
-                              <p class="subtitle">UXUI Designer | Scrum Master to Entire Technlogy Division Head</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.gtbank.com" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+  grid.innerHTML = visible.map((p, i) => {
+    const href = safeUrl(p.url);
+    const img = safeUrl(p.image && !p.image.startsWith('http') && !p.image.startsWith('/') ? '/' + p.image : p.image);
+    const cat = p.category || 'Case Study';
+    const year = p.year || '';
+    const desc = (p.summary || p.role || p.client || '').trim();
+    const num = String(i + 1).padStart(2, '0');
 
-
-
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/gt/scrum/02.png" alt="project-4" class="img-fluid w-100">
-                            <a href="assets/img/projects/gt/scrum/02.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                               <a href="https://www.gtbank.com" target="_blank" class="title">Gtbank Technology Division
-                              </a>
-                              <p class="subtitle">UXUI Designer | Scrum Master to Entire Technlogy Division Head</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.gtbank.com" target="_blank">Visit Site
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/carsales/1.jpg" alt="Carsales" class="img-fluid w-100">
-                            <a href="assets/img/projects/carsales/1.jpg"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.behance.net/gallery/228550391/Automobile?share=1" target="_blank" class="title">Car Automobile industries</a>
-                              <p class="subtitle">UI UX Design | UX Testing | Research | Data Analysis | UX Auit | UI Development</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.behance.net/gallery/228550391/Automobile?share=1" target="_blank">Casestudy
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-
-                       <div class="col-lg-6 portfolio-item-wrapper">
-                        <div class="portUXUI-item">
-                          <div class="image">
-                            <img loading="lazy" src="assets/img/projects/myprofile.png" alt="Carsales" class="img-fluid w-100">
-                            <a href="assets/img/projects/myprofile.png"
-                              class="gallery-popup full-image-preview parent-container">
-                              <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
-                                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5">
-                                <path d="M10 4.167v11.666M4.167 10h11.666"></path>
-                              </svg>
-                            </a>
-                          </div>
-                          <div class="text">
-                            <div class="info">
-                              <a href="https://www.behance.net/praveen-ui-ux" target="_blank" class="title">behance</a>
-                              <p class="subtitle">UI UX Design | UX Testing | Research | Data Analysis | UX Auit | UI Development</p>
-                            </div>
-                            <div class="visite-btn">
-                              <a href="https://www.behance.net/praveen-ui-ux" target="_blank">Myprojects
-                                <svg class="arrow-up" width="14" height="15" viewBox="0 0 14 15" fill="none"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path d="M9.91634 4.5835L4.08301 10.4168" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                  <path d="M4.66699 4.5835H9.91699V9.8335" stroke-linecap="round"
-                                    stroke-linejoin="round"></path>
-                                </svg>
-                              </a>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      
-
-                    </div>
-                    
-                  </div>
-
-                  <div class="work-together-slider">
-                    <div class="slider-main d-flex gap-4 align-items-center">
-                      <div class="slider-item">
-                        <a href="contact">Let's 👋 Work Together</a>
-                        <a href="contact">Let's 👋 Work Together</a>
-                      </div>
-                      <div class="slider-item">
-                        <a href="contact">Let's 👋 Work Together</a>
-                        <a href="contact">Let's 👋 Work Together</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+    const inner = `
+      <div class="pg-thumb">
+        <div class="pg-cover" aria-hidden="${img ? 'true' : 'false'}">
+          <div class="pg-cover-top"><span class="pg-cover-bar"></span><span class="pg-cover-idx">${num}</span></div>
+          <div>
+            <p class="pg-cover-cat">${esc(cat)}</p>
+            <p class="pg-cover-title">${esc(p.title)}</p>
           </div>
         </div>
-      </section>
-
-      <!-- background shape area start -->
-      <div class="background-shapes">
-        <div class="shape-1 common-shape">
-          <img loading="lazy" src="assets/img/bg/banner-shape-1.png" alt="banner-shape-1">
-        </div>
-        <div class="shape-2 common-shape">
-          <img loading="lazy" src="assets/img/bg/banner-shape-1.png" alt="banner-shape-1">
-        </div>
-        <div class="threed-shape-1 move-with-cursor" data-value="1">
-          <img loading="lazy" src="assets/img/bg/object-3d-1.png" alt="object-3d-1">
-        </div>
-        <div class="threed-shape-2 move-with-cursor" data-value="1">
-          <img loading="lazy" src="assets/img/bg/object-3d-2.png" alt="object-3d-2">
-        </div>
+        ${img ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" onerror="this.remove()">` : ''}
       </div>
-      <!-- background shape area end -->
-    </main>
-    <!-- main area part end -->
+      <div class="pg-body">
+        <div class="pg-eyebrow">
+          <span class="pg-cat-tag">${esc(cat)}</span>
+          ${year ? `<span aria-hidden="true">·</span><span>${esc(year)}</span>` : ''}
+          ${p.client ? `<span aria-hidden="true">·</span><span>${esc(p.client)}</span>` : ''}
+        </div>
+        <h2 class="pg-title">${esc(p.title)}</h2>
+        ${desc ? `<p class="pg-desc">${esc(desc)}</p>` : ''}
+      </div>`;
+
+    return href
+      ? `<a class="pg-card" href="${esc(href)}" ${href.startsWith('http')?'target="_blank" rel="noopener noreferrer"':''}>${inner}</a>`
+      : `<article class="pg-card">${inner}</article>`;
+  }).join('');
+}
+
+async function loadProjects() {
+  const grid = document.getElementById('pg-grid');
+  grid.innerHTML = '<div class="pg-state">Loading projects...</div>';
+  try {
+    allProjects = await AppData.list('projects');
+    renderProjects();
+  } catch (e) {
+    const msg = e?.message || 'Failed to load projects.';
+    grid.innerHTML = `<div class="pg-state" style="color:#DC2626;">${esc(msg)} <button type="button" class="pg-btn" onclick="loadProjects()">Retry</button></div>`;
+    AppData.toast(msg, 'error');
+  }
+}
+
+function showAll() { pgLimit = 1000; renderProjects(); }
+function setFilter(val, useYear) {
+  pgFilter = val; pgLimit = PAGE_SIZE;
+  const u = new URL(location);
+  const k = useYear ? 'year' : 'cat';
+  u.searchParams.delete('year'); u.searchParams.delete('cat');
+  if (val) u.searchParams.set(k, val);
+  history.replaceState({}, '', u);
+  renderProjects();
+}
+function resetFilters() {
+  pgQ.value = ''; pgFilter = ''; pgLimit = PAGE_SIZE;
+  const u = new URL(location);
+  u.searchParams.delete('q'); u.searchParams.delete('year'); u.searchParams.delete('cat');
+  history.replaceState({}, '', u);
+  renderProjects();
+}
+
+let t;
+pgQ.addEventListener('input', () => {
+  clearTimeout(t);
+  t = setTimeout(() => {
+    pgLimit = PAGE_SIZE;
+    const u = new URL(location);
+    pgQ.value.trim() ? u.searchParams.set('q', pgQ.value.trim()) : u.searchParams.delete('q');
+    history.replaceState({}, '', u);
+    allProjects ? renderProjects() : loadProjects();
+  }, 180);
+});
+loadProjects();
+</script>
 <?php include 'footer.php'; ?>

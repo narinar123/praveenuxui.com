@@ -14,3 +14,9 @@ modern-portfolio/
 modern-portfolio-fullstack/
 logs/
 scratch/
+data/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+*.bak

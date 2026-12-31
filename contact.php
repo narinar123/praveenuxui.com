@@ -75,7 +75,7 @@
                   <div class="contact-area">
                     <div class="leave-comments-area">
                       <div class="comments-box">
-                        <form id="contact-form" action="/api/mail" method="POST">
+                        <form id="contact-form" action="/api/contact.php" method="POST">
                           <div class="row gx-3">
                             <div class="col-md-6">
                               <div class="mb-4">
@@ -127,7 +127,8 @@
                               </button>
                             </div>
                           </div>
-                        </form>
+                          <input type="text" name="website" tabindex="-1" autocomplete="off" style="display:none !important;">
+</form>
                         <div class="form-success-overlay"></div>
                         <p class="ajax-response mb-0"></p>
                       </div>
@@ -193,4 +194,41 @@
     <button onclick="document.getElementById('thankYouModal').style.display='none'" style="margin-top:15px; padding:8px 20px;">Close</button>
   </div>
 </div>
-   <?php include 'footer.php'; ?>
+   
+<script src="/assets/js/app-data.js"></script>
+<script>
+(() => {
+  const form = document.getElementById('contact-form') || document.querySelector('form');
+  if (!form) return;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"], input[type="submit"]');
+    const payload = Object.fromEntries(new FormData(form).entries());
+    if (payload.budget && payload.subject && !String(payload.subject).includes('Budget:')) {
+      payload.subject = `${payload.subject} (Budget: ${payload.budget})`;
+    }
+    const orig = btn ? (btn.tagName === 'INPUT' ? btn.value : btn.textContent) : '';
+    if (btn) { btn.disabled = true; if (btn.tagName === 'INPUT') btn.value = 'Sending...'; else btn.textContent = 'Sending...'; }
+    try {
+      const res = await fetch('/api/contact.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Submission failed');
+      form.reset();
+      const msg = data.mailed ? 'Message sent to Praveen!' : 'Saved to Admin Inquiries (SMTP pending)';
+      if (window.AppData && typeof AppData.toast === 'function') AppData.toast(msg);
+      else alert(msg);
+    } catch (err) {
+      if (window.AppData && typeof AppData.toast === 'function') AppData.toast(err.message, 'error');
+      else alert(err.message);
+    } finally {
+      if (btn) { btn.disabled = false; if (btn.tagName === 'INPUT') btn.value = orig; else btn.textContent = orig; }
+    }
+  });
+})();
+</script>
+
+<?php include 'footer.php'; ?>

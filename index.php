@@ -47,19 +47,30 @@
                         Copy Email
                       </button>
                     </div>
-                    <!-- Stats Counters -->
-                    <div class="stats-section">
-                      <div class="stat-item">
-                        <div class="stat-number" data-counter="18" data-suffix="+">18+</div>
-                        <div class="stat-label">Years Exp.</div>
+                    <!-- AI Focus Icons -->
+                    <style>
+                      .ai-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0;--as-bg:#F4F4F5;--as-bd:#E4E4E7;--as-ink:#09090B;--as-sub:#52525B}
+                      body.dark-theme .ai-stats{--as-bg:#111113;--as-bd:#27272A;--as-ink:#F4F4F5;--as-sub:#A1A1AA}
+                      .ai-stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:12px 8px;background:var(--as-bg);border:1px solid var(--as-bd);border-radius:10px}
+                      .ai-stat svg{color:#FF5722;flex-shrink:0}
+                      .ai-stat-t{font-size:12px;font-weight:600;line-height:1.2;color:var(--as-ink)}
+                      .ai-stat-s{font-size:11px;line-height:1.2;color:var(--as-sub)}
+                    </style>
+                    <div class="ai-stats" aria-label="AI focus areas">
+                      <div class="ai-stat">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9 15.7 7.1M8.3 13.1l7.4 3.8"/></svg>
+                        <span class="ai-stat-t">Agentic AI</span>
+                        <span class="ai-stat-s">Workflows</span>
                       </div>
-                      <div class="stat-item">
-                        <div class="stat-number" data-counter="14" data-suffix="+">14+</div>
-                        <div class="stat-label">Countries</div>
+                      <div class="ai-stat">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+                        <span class="ai-stat-t">Gen UX</span>
+                        <span class="ai-stat-s">Systems</span>
                       </div>
-                      <div class="stat-item">
-                        <div class="stat-number" data-counter="200" data-suffix="+">286+</div>
-                        <div class="stat-label">Projects</div>
+                      <div class="ai-stat">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4" rx="0.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+                        <span class="ai-stat-t">Local LLMs</span>
+                        <span class="ai-stat-s">Ollama</span>
                       </div>
                     </div>
                     <div class="social-media-icon">
@@ -766,4 +777,5 @@
       <!-- background shape area end -->
     </main>
     <!-- main area part end -->
-<?php include 'footer.php'; ?>
+<?php include 'home-live.php';
+include 'footer.php'; ?>

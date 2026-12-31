@@ -70,6 +70,20 @@
     "knowsAbout": ["UX Design", "UI Design", "AI Agentic Design", "Product Design", "HCI", "Generative AI", "Behavioural UX"]
   }
   </script>
+  <link rel="stylesheet" href="/assets/css/ds.css">
+  <style id="nav-polish">
+    .header-area {
+      top: 0 !important;
+      padding-top: 12px;
+      padding-bottom: 10px;
+      background: #FFFFFF;
+      border-bottom: 1px solid rgba(9, 9, 11, 0.06);
+    }
+    body.dark-theme .header-area {
+      background: #09090B;
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+  </style>
 </head>
 
 <body>
@@ -138,7 +152,7 @@
                       <path d="M1.33301 11.3335L7.99967 14.6668L14.6663 11.3335" stroke-width="1.4" stroke-linecap="round"
                         stroke-linejoin="round" />
                     </svg>
-                    Expert
+                    Expertise
                   </a>
                 </li>
                 <li class="nav-item">
@@ -162,7 +176,7 @@
                         d="M15.6663 3C15.8863 3.09333 16.0997 3.18083 16.3063 3.2625C16.5098 3.34882 16.6706 3.51241 16.7534 3.71729C16.8362 3.92217 16.8343 4.15155 16.748 4.355L14.833 8.83334"
                         stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
-                    works
+                    Works
                   </a>
                 </li>
                 <li class="nav-item">
@@ -176,19 +190,6 @@
                         stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                     Blog
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link<?php echo nav_active('contact.php'); ?>" href="contact">
-                    <svg class="nav-icon" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M5.66699 5.5H12.3337" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                      <path d="M5.66699 8.8335H10.667" stroke-width="1.4" stroke-linecap="round"
-                        stroke-linejoin="round" />
-                      <path
-                        d="M14 1.3335C14.663 1.3335 15.2989 1.59689 15.7678 2.06573C16.2366 2.53457 16.5 3.17045 16.5 3.8335V10.5002C16.5 11.1632 16.2366 11.7991 15.7678 12.2679C15.2989 12.7368 14.663 13.0002 14 13.0002H9.83333L5.66667 15.5002V13.0002H4C3.33696 13.0002 2.70107 12.7368 2.23223 12.2679C1.76339 11.7991 1.5 11.1632 1.5 10.5002V3.8335C1.5 3.17045 1.76339 2.53457 2.23223 2.06573C2.70107 1.59689 3.33696 1.3335 4 1.3335H14Z"
-                        stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    Contact
                   </a>
                 </li>
               </ul>
