@@ -79,5 +79,32 @@
   <script src="assets/js/script.js"></script>
   <script src="assets/js/animations.js"></script>
 
+  <!-- anti-copy-guard-start -->
+  <script>
+  (function () {
+    var p = location.pathname || '';
+    if (/^\/(admin|workspace|cloud)(\/|$)/.test(p)) return;
+    function inField(el) {
+      return !!(el && el.closest && el.closest('input, textarea, [contenteditable="true"], .CodeMirror, .monaco-editor'));
+    }
+    document.addEventListener('contextmenu', function (e) {
+      if (!inField(e.target)) e.preventDefault();
+    }, { capture: true });
+    document.addEventListener('copy', function (e) {
+      if (!inField(e.target)) e.preventDefault();
+    }, { capture: true });
+    document.addEventListener('cut', function (e) {
+      if (!inField(e.target)) e.preventDefault();
+    }, { capture: true });
+    document.addEventListener('keydown', function (e) {
+      if (inField(e.target)) return;
+      var k = (e.key || '').toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (k === 'c' || k === 'x' || k === 'u' || k === 's')) {
+        e.preventDefault();
+      }
+    }, { capture: true });
+  })();
+  </script>
+  <!-- anti-copy-guard-end -->
 </body>
 </html>
