@@ -147,7 +147,7 @@
         var blocked =
           k === 'f12' ||
           (ctrl && (k === 'c' || k === 'x' || k === 'a' || k === 'u' || k === 's' || k === 'p')) ||
-          (ctrl && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k'));
+          ((ctrl && (e.shiftKey || e.altKey)) && (k === 'i' || k === 'j' || k === 'c' || k === 'k' || k === 'u'));
         if (blocked) e.preventDefault();
       }, { capture: true });
     }
