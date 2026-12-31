@@ -4,29 +4,68 @@
     </button>
     <!-- back to top part end -->
 
+    <style id="footer-polish">
+      .site-contact-links {
+        margin-top: 12px;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #52525B;
+        text-align: center;
+      }
+      .site-contact-links a {
+        color: #C2410C;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .site-contact-links a:hover {
+        text-decoration: underline;
+      }
+      .site-contact-cta {
+        margin-top: 6px;
+        font-size: 12px;
+        opacity: 0.9;
+      }
+      body.dark-theme .site-contact-links {
+        color: #A1A1AA;
+      }
+      body.dark-theme .site-contact-links a {
+        color: #FF5722;
+      }
+      .site-contact-sep {
+        margin: 0 6px;
+        opacity: 0.45;
+      }
+    </style>
+
     <!-- footer part start -->
     <footer class="footer-area">
       <div class="container">
         <div class="text text-center">
           <p>© Praveen Kumar K &nbsp;2026 &nbsp;·&nbsp; UX/UI Architect &amp; AI Agentic Design Strategist</p>
+          <div class="site-contact-links">
+            <div>Open to Senior/Principal UX Architect roles, AI/UX consulting, design system builds, and team training.</div>
+            <div>
+              <a href="https://linkedin.com/in/praveenkumarkanneganti" target="_blank" rel="noopener">LinkedIn</a>
+              <span class="site-contact-sep">|</span>
+              Projects &amp; AI consults: <a href="mailto:info@praveenuxui.com">info@praveenuxui.com</a>
+              <span class="site-contact-sep">|</span>
+              Jobs: <a href="mailto:job@praveenuxui.com">job@praveenuxui.com</a>
+              <span class="site-contact-sep">|</span>
+              Training: <a href="mailto:training@praveenuxui.com">training@praveenuxui.com</a>
+            </div>
+            <div class="site-contact-cta">
+              Portfolio: <a href="https://praveenuxui.com/portfolio">praveenuxui.com/portfolio</a>
+              <span class="site-contact-sep">·</span>
+              Roles: <a href="mailto:job@praveenuxui.com">job@praveenuxui.com</a>
+              <span class="site-contact-sep">·</span>
+              Projects/AI consults: <a href="mailto:info@praveenuxui.com">info@praveenuxui.com</a>
+              <span class="site-contact-sep">·</span>
+              Training: <a href="mailto:training@praveenuxui.com">training@praveenuxui.com</a>
+            </div>
+          </div>
         </div>
       </div>
-    <div class="site-contact-links" style="margin-top:10px;font-size:13px;line-height:1.6;">
-  <div>Open to Senior/Principal UX Architect roles, AI/UX consulting, design system builds, and team training.</div>
-  <div>
-    LinkedIn: <a href="https://linkedin.com/in/praveenkumarkanneganti" target="_blank" rel="noopener">linkedin.com/in/praveenkumarkanneganti</a> |
-    Projects &amp; AI consults: <a href="mailto:info@praveenuxui.com">info@praveenuxui.com</a> |
-    Jobs: <a href="mailto:job@praveenuxui.com">job@praveenuxui.com</a> |
-    Training: <a href="mailto:training@praveenuxui.com">training@praveenuxui.com</a>
-  </div>
-  <div style="margin-top:4px;opacity:0.85;">
-    Portfolio: <a href="https://praveenuxui.com/portfolio">praveenuxui.com/portfolio</a> &middot;
-    Roles: <a href="mailto:job@praveenuxui.com">job@praveenuxui.com</a> &middot;
-    Projects/AI consults: <a href="mailto:info@praveenuxui.com">info@praveenuxui.com</a> &middot;
-    Training: <a href="mailto:training@praveenuxui.com">training@praveenuxui.com</a>
-  </div>
-</div>
-</footer>
+    </footer>
     <!-- footer part end -->
   </div>
 
